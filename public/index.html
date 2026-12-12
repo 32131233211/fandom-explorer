@@ -1,13 +1,145 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prototipo académico de exploración de comunidades, publicaciones y blogs."><title>Fandom Explorer | Explora tus universos</title><link rel="stylesheet" href="css/styles.css"><script defer src="js/data.js"></script><script defer src="js/app.js"></script></head>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Prototipo académico de exploración de comunidades, publicaciones y blogs.">
+    <title>Fandom Explorer | Explora tus universos</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script defer src="js/data.js"></script>
+    <script defer src="js/app.js"></script>
+</head>
+
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
-<header class="top"><div class="top-inner"><a href="#" class="brand" id="home" aria-label="Fandom Explorer, inicio"><span class="brand-icon" aria-hidden="true">✳</span><span>FANDOM<span class="brand-sub">EXPLORER</span></span></a><nav aria-label="Navegación principal" class="top-nav"><button class="nav-btn active" data-view="all">Explorar</button><button class="nav-btn" data-view="saved">Guardados <span id="savedCount">0</span></button></nav><div class="menu-wrap"><button id="more" class="more" aria-expanded="false" aria-controls="menu" aria-label="Más opciones">•••</button><div id="menu" class="dropdown" hidden><button id="menuHelp">Centro de ayuda</button><button id="themeToggle" aria-pressed="false">Cambiar a tema oscuro</button><button id="menuReset">Restablecer filtros</button></div></div></div></header>
-<div class="shell"><aside class="sidebar" aria-label="Filtros rápidos"><div class="side-title">DESCUBRIR</div><button class="side-btn selected" data-category="all"><span>◈</span> Todo el contenido</button><button class="side-btn" data-category="Videojuegos"><span>♟</span> Videojuegos</button><button class="side-btn" data-category="Anime"><span>✦</span> Anime</button><button class="side-btn" data-category="Películas"><span>▷</span> Películas</button><button class="side-btn" data-category="Series"><span>▤</span> Series</button><div class="side-title second">EXPLORACIÓN</div><button class="side-btn" data-type="Blog"><span>✎</span> Blogs</button><button class="side-btn" data-type="Guía"><span>▧</span> Guías</button><button class="side-btn" id="archive"><span>◷</span> Archivo histórico</button><div class="side-help"><strong>¿Necesitas ayuda?</strong><p>Aprende a encontrar contenido y usar los filtros.</p><button id="sideHelp" class="text-btn">Abrir guía →</button></div></aside>
-<main id="main" tabindex="-1"><section id="exploreView"><div class="hero"><div class="hero-copy"><div class="eyebrow">TU PRÓXIMA OBSESIÓN EMPIEZA AQUÍ</div><h1 id="pageTitle">Explora tus universos favoritos.</h1><p>Encuentra comunidades, guías y blogs en un solo lugar. Descubre historias nuevas o vuelve a tus publicaciones favoritas.</p></div><div class="hero-art" aria-hidden="true"><span>✦</span><i></i><b></b></div></div>
-<section class="filter-panel" aria-label="Búsqueda y filtros"><form id="searchForm"><label for="query">¿Qué quieres explorar?</label><div class="search-row"><div class="search-wrap"><span aria-hidden="true">⌕</span><input id="query" type="search" maxlength="100" list="suggestions" placeholder="Ej. Resident Evil, Saint Seiya…" autocomplete="off"><datalist id="suggestions"></datalist><kbd aria-hidden="true">/</kbd></div><button class="primary" type="submit">Buscar</button></div></form><div class="filters"><div><label for="category">Categoría</label><select id="category"><option value="all">Todas</option><option>Videojuegos</option><option>Anime</option><option>Películas</option><option>Series</option></select></div><div><label for="type">Tipo</label><select id="type"><option value="all">Todos</option><option>Blog</option><option>Guía</option><option>Artículo</option></select></div><div><label for="year">Año</label><select id="year"><option value="all">Todos</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select></div><div><label for="order">Ordenar</label><select id="order"><option value="new">Más recientes</option><option value="old">Más antiguas</option><option value="az">Título A–Z</option></select></div><button id="reset" class="secondary" type="button">Limpiar filtros</button></div></section>
-<div class="results-head"><div><div class="eyebrow muted">DESCUBRE MÁS</div><h2 id="resultsTitle">Publicaciones</h2><p id="status" role="status" aria-live="polite"></p></div><div id="activeFilters" class="chips" aria-label="Filtros activos"></div></div><div id="cards" class="cards"></div><section id="empty" class="empty" hidden><div aria-hidden="true">⌕</div><h3 id="emptyTitle">No encontramos coincidencias</h3><p id="emptyText">Prueba con otra palabra o elimina algunos filtros.</p><button id="emptyReset" class="primary">Limpiar filtros</button></section></section>
-<section id="detailView" hidden><button id="back" class="secondary">← Volver a resultados</button><article class="detail" id="detail"></article></section>
-<footer>Prototipo académico independiente · Datos de demostración · No afiliado a Fandom.</footer></main></div>
-<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-header"><h2 id="helpTitle">Centro de ayuda</h2><button id="closeHelp" class="secondary" aria-label="Cerrar ayuda">✕</button></div><p>Explora el catálogo de demostración y encuentra contenido sin salir de esta interfaz.</p><details open><summary>¿Cómo busco una publicación?</summary><p>Escribe un título o palabra clave y pulsa Buscar. Puedes combinar filtros por categoría, tipo y año.</p></details><details><summary>¿Cómo encuentro publicaciones antiguas?</summary><p>Selecciona Archivo histórico o elige un año y el orden Más antiguas.</p></details><details><summary>¿Cómo guardo una publicación?</summary><p>Pulsa Guardar en la tarjeta o en el detalle. Puedes consultarla en Guardados. Los datos se almacenan en este navegador cuando está disponible.</p></details><details><summary>Atajos de teclado</summary><p>Pulsa / para ir a buscar y Escape para cerrar el menú o la ayuda. Tab permite recorrer los controles.</p></details><button id="doneHelp" class="primary">Entendido</button></dialog><div id="toast" role="status" class="toast" hidden></div></body></html>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <header class="top">
+        <div class="top-inner"><a href="#" class="brand" id="home" aria-label="Fandom Explorer, inicio"><span
+                    class="brand-icon" aria-hidden="true">✳</span><span>FANDOM<span
+                        class="brand-sub">EXPLORER</span></span></a>
+            <nav aria-label="Navegación principal" class="top-nav"><button class="nav-btn active"
+                    data-view="all">Explorar</button><button class="nav-btn" data-view="saved">Guardados <span
+                        id="savedCount">0</span></button></nav>
+            <div class="menu-wrap"><button id="more" class="more" aria-expanded="false" aria-controls="menu"
+                    aria-label="Más opciones">•••</button>
+                <div id="menu" class="dropdown" hidden><button id="menuHelp">Centro de ayuda</button><button
+                        id="themeToggle" aria-pressed="false">Cambiar a tema oscuro</button><button
+                        id="menuReset">Restablecer filtros</button></div>
+            </div>
+        </div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar" aria-label="Filtros rápidos">
+            <div class="side-title">DESCUBRIR</div><button class="side-btn selected" data-category="all"><span>◈</span>
+                Todo el contenido</button><button class="side-btn" data-category="Videojuegos"><span>♟</span>
+                Videojuegos</button><button class="side-btn" data-category="Anime"><span>✦</span> Anime</button><button
+                class="side-btn" data-category="Películas"><span>▷</span> Películas</button><button class="side-btn"
+                data-category="Series"><span>▤</span> Series</button>
+            <div class="side-title second">EXPLORACIÓN</div><button class="side-btn" data-type="Blog"><span>✎</span>
+                Blogs</button><button class="side-btn" data-type="Guía"><span>▧</span> Guías</button><button
+                class="side-btn" id="archive"><span>◷</span> Archivo histórico</button>
+            <div class="side-help"><strong>¿Necesitas ayuda?</strong>
+                <p>Aprende a encontrar contenido y usar los filtros.</p><button id="sideHelp" class="text-btn">Abrir
+                    guía →</button>
+            </div>
+        </aside>
+        <main id="main" tabindex="-1">
+            <section id="exploreView">
+                <div class="hero">
+                    <div class="hero-copy">
+                        <div class="eyebrow">TU PRÓXIMA OBSESIÓN EMPIEZA AQUÍ</div>
+                        <h1 id="pageTitle">Explora tus universos favoritos.</h1>
+                        <p>Encuentra comunidades, guías y blogs en un solo lugar. Descubre historias nuevas o vuelve a
+                            tus publicaciones favoritas.</p>
+                    </div>
+                    <div class="hero-art" aria-hidden="true"><span>✦</span><i></i><b></b></div>
+                </div>
+                <section class="filter-panel" aria-label="Búsqueda y filtros">
+                    <form id="searchForm"><label for="query">¿Qué quieres explorar?</label>
+                        <div class="search-row">
+                            <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="query" type="search"
+                                    maxlength="100" list="suggestions" placeholder="Ej. Resident Evil, Saint Seiya…"
+                                    autocomplete="off"><datalist id="suggestions"></datalist><kbd
+                                    aria-hidden="true">/</kbd></div><button class="primary"
+                                type="submit">Buscar</button>
+                        </div>
+                    </form>
+                    <div class="filters">
+                        <div><label for="category">Categoría</label><select id="category">
+                                <option value="all">Todas</option>
+                                <option>Videojuegos</option>
+                                <option>Anime</option>
+                                <option>Películas</option>
+                                <option>Series</option>
+                            </select></div>
+                        <div><label for="type">Tipo</label><select id="type">
+                                <option value="all">Todos</option>
+                                <option>Blog</option>
+                                <option>Guía</option>
+                                <option>Artículo</option>
+                            </select></div>
+                        <div><label for="year">Año</label><select id="year">
+                                <option value="all">Todos</option>
+                                <option>2026</option>
+                                <option>2025</option>
+                                <option>2024</option>
+                                <option>2023</option>
+                                <option>2022</option>
+                            </select></div>
+                        <div><label for="order">Ordenar</label><select id="order">
+                                <option value="new">Más recientes</option>
+                                <option value="old">Más antiguas</option>
+                                <option value="az">Título A–Z</option>
+                            </select></div><button id="reset" class="secondary" type="button">Limpiar filtros</button>
+                    </div>
+                </section>
+                <div class="results-head">
+                    <div>
+                        <div class="eyebrow muted">DESCUBRE MÁS</div>
+                        <h2 id="resultsTitle">Publicaciones</h2>
+                        <p id="status" role="status" aria-live="polite"></p>
+                    </div>
+                    <div id="activeFilters" class="chips" aria-label="Filtros activos"></div>
+                </div>
+                <div id="cards" class="cards"></div>
+                <section id="empty" class="empty" hidden>
+                    <div aria-hidden="true">⌕</div>
+                    <h3 id="emptyTitle">No encontramos coincidencias</h3>
+                    <p id="emptyText">Prueba con otra palabra o elimina algunos filtros.</p><button id="emptyReset"
+                        class="primary">Limpiar filtros</button>
+                </section>
+            </section>
+            <section id="detailView" hidden><button id="back" class="secondary">← Volver a resultados</button>
+                <article class="detail" id="detail"></article>
+            </section>
+            <footer>Prototipo académico independiente · Datos de demostración · No afiliado a Fandom.</footer>
+        </main>
+    </div>
+    <dialog id="helpDialog" aria-labelledby="helpTitle">
+        <div class="dialog-header">
+            <h2 id="helpTitle">Centro de ayuda</h2><button id="closeHelp" class="secondary"
+                aria-label="Cerrar ayuda">✕</button>
+        </div>
+        <p>Explora el catálogo de demostración y encuentra contenido sin salir de esta interfaz.</p>
+        <details open>
+            <summary>¿Cómo busco una publicación?</summary>
+            <p>Escribe un título o palabra clave y pulsa Buscar. Puedes combinar filtros por categoría, tipo y año.</p>
+        </details>
+        <details>
+            <summary>¿Cómo encuentro publicaciones antiguas?</summary>
+            <p>Selecciona Archivo histórico o elige un año y el orden Más antiguas.</p>
+        </details>
+        <details>
+            <summary>¿Cómo guardo una publicación?</summary>
+            <p>Pulsa Guardar en la tarjeta o en el detalle. Puedes consultarla en Guardados. Los datos se almacenan en
+                este navegador cuando está disponible.</p>
+        </details>
+        <details>
+            <summary>Atajos de teclado</summary>
+            <p>Pulsa / para ir a buscar y Escape para cerrar el menú o la ayuda. Tab permite recorrer los controles.</p>
+        </details><button id="doneHelp" class="primary">Entendido</button>
+    </dialog>
+    <div id="toast" role="status" class="toast" hidden></div>
+</body>
+
+</html>
