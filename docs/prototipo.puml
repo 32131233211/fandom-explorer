@@ -1,0 +1,38 @@
+@startsalt
+{
+{+
+ FANDOM EXPLORER | [Explorar] | [Guardados] | [Más opciones]
+}
+{+
+ {T
+ + DESCUBRIR
+ ++ Todo el contenido
+ ++ Videojuegos
+ ++ Anime
+ ++ Películas
+ ++ Series
+ + EXPLORACIÓN
+ ++ Blogs
+ ++ Guías
+ ++ Archivo histórico
+ ++ Centro de ayuda
+ } | {
+ <b>Explora tus universos favoritos
+ Encuentra comunidades, guías y blogs
+ "Ej. Resident Evil                " | [Buscar]
+ {+
+ ^Categoría: Todas^ | ^Tipo: Todos^ | ^Año: Todos^ | ^Más recientes^
+ } | [Limpiar filtros]
+ <b>Publicaciones encontradas
+ {+
+ Comunidad 1 | Comunidad 2 | Comunidad 3
+ Título de publicación | Título de publicación | Título de publicación
+ [Ver] [Guardar] | [Ver] [Guardar] | [Ver] [Guardar]
+ Comunidad 4 | Comunidad 5 | Comunidad 6
+ Título de publicación | Título de publicación | Título de publicación
+ [Ver] [Guardar] | [Ver] [Guardar] | [Ver] [Guardar]
+ }
+ }
+}
+}
+@endsalt
